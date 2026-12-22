@@ -422,7 +422,7 @@ class At(LoopController[Literal[Triggers.AT]]):
     max_loop_count: Union[PositiveInt, None] = None
     second: Annotated[int, Interval(ge=0, le=59)] = 0
     minute: Annotated[int, Interval(ge=0, le=59)] = 0
-    hour: Annotated[int, Interval(ge=0, le=24)] = 0
+    hour: Annotated[int, Interval(ge=0, le=23)] = 0
     at: Literal[
         "every monday",
         "every tuesday",
