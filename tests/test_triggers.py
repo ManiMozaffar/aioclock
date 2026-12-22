@@ -96,6 +96,32 @@ async def test_at_waiting_time_selects_next_weekday(now, weekday, expected):
     assert now + timedelta(seconds=waiting_time) == expected
 
 
+@pytest.mark.parametrize("hour", [-1, 24])
+def test_at_rejects_out_of_range_hour(hour):
+    with pytest.raises(ValueError):
+        At(hour=hour, tz="UTC")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "hour, expected",
+    [
+        (0, "2024-04-04T00:00:00"),
+        (23, "2024-04-03T23:00:00"),
+    ],
+)
+async def test_at_accepts_boundary_hours(hour, expected):
+    tz = zoneinfo.ZoneInfo("UTC")
+    now = datetime.fromisoformat("2024-04-03T12:00:00").replace(tzinfo=tz)
+    trigger = At(hour=hour, tz="UTC")
+
+    waiting_time = await trigger.get_waiting_time_till_next_trigger(now)
+
+    assert now + timedelta(seconds=waiting_time) == datetime.fromisoformat(expected).replace(
+        tzinfo=tz
+    )
+
+
 def test_cross_timezone():
     # `NOW` is same day as the trigger, but trigger should be next week with different timezone
     trigger = At(hour=3, tz="Europe/Berlin", at="every saturday")
