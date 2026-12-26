@@ -485,6 +485,7 @@ class Cron(LoopController[Literal[Triggers.CRON]]):
     """A trigger that is triggered at a specific time, using cron job format.
     If you are not familiar with the cron format, you may read about in [this wikipedia article](https://en.wikipedia.org/wiki/Cron).
     Or if you need an online tool to generate cron job, you may use [crontab.guru](https://crontab.guru/).
+    Or paste `0 12 * * *` in this [cron expression generator](https://aarrange.com/cron-expression-generator) to see the next 10 runs in a time zone such as Asia/Kolkata.
 
     Example:
         ```python
