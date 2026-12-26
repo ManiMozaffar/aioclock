@@ -218,7 +218,7 @@ class Once(LoopController[Literal[Triggers.ONCE]]):
         from aioclock import AioClock, Once
         app = AioClock()
 
-        app.task(trigger=Once())
+        @app.task(trigger=Once())
         async def task():
             print("Hello World!")
         ```
@@ -248,7 +248,7 @@ class OnStartUp(LoopController[Literal[Triggers.ON_START_UP]]):
         from aioclock import AioClock, OnStartUp
         app = AioClock()
 
-        app.task(trigger=OnStartUp())
+        @app.task(trigger=OnStartUp())
         async def task():
             print("Hello World!")
         ```
@@ -278,7 +278,7 @@ class OnShutDown(LoopController[Literal[Triggers.ON_SHUT_DOWN]]):
         from aioclock import AioClock, OnShutDown
         app = AioClock()
 
-        app.task(trigger=OnShutDown())
+        @app.task(trigger=OnShutDown())
         async def task():
             print("Hello World!")
         ```
@@ -305,7 +305,7 @@ class Every(LoopController[Literal[Triggers.EVERY]]):
         from aioclock import AioClock, Every
         app = AioClock()
 
-        app.task(trigger=Every(seconds=3))
+        @app.task(trigger=Every(seconds=3))
         async def task():
             print("Hello World!")
         ```
